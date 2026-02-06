@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Surprise ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 42px;
+      color: #ff4d6d;
+    }
+
+    img {
+      width: 230px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.4);
+    }
+
+    button {
+      margin: 15px;
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff1e4d;
+    }
+
+    #letter {
+      width: 70%;
+      margin: auto;
+      margin-top: 20px;
+      font-size: 20px;
+      display: none;
+    }
+
+    #loveBox {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: lightblue;
+      color: black;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      font-size: 20px;
+      z-index: 1000;
+    }
+
+    #loveButtons button {
+      margin: 5px;
+      padding: 10px 18px;
+      font-size: 16px;
+    }
+
+    #noBtn {
+      background: grey;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .heart, .kiss {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+
+<body onclick="startMusic()">
+
+  <h1>Happy Valentine's Week❤️🫂</h1>
+  <h3>I loveeee youuuu❤️</h3>
+  <p style="font-size:14px; opacity:0.8;">
+    Tap anywhere for🎵
+  </p>
+
+  <!-- Photo -->
+  <img src="photo.jpg" alt="Our Photo">
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <br>
+
+  <button onclick="showLetter()">Read A short Message 💌</button>
+  <button onclick="loveGame()">Do You Love Me? 😆</button>
+
+  <!-- Love Letter -->
+  <div id="letter">
+    <p>
+I know I don’t really believe in this whole Valentine’s week thing, and you don’t either… but this is something I’ve been wanting to do for a while and i got a chancesss. 
+Pehli website memorable jo krni thi! So yaaaa, Million Dollar smile, Thank you for being in my life. Even after all the times I pushed you away, acted weird, or did everything that could make someone give up on me — you still stayed. I honestly don’t know how you managed to keep texting lekin acha kra. Shuru mein toh sab off-off sa tha, thoda awkward, thoda distant… but slowly, gradually, things started feeling normal okish types. After that monthssss and yearssss later life took a U-turn and now, here we are togetherrrrrrrrrr❤️
+And somewhere between all the random talks, the silence, and the small moments… you became really special ✨
+    </p>
+  </div>
+
+  <!-- Love popup -->
+  <div id="loveBox">
+    <div id="loveText">Do you love me? 🥺❤️</div>
+
+    <div id="loveButtons">
+      <button onclick="nextStep()">Yes 😌</button>
+      <button id="noBtn" disabled>No 😒</button>
+    </div>
+  </div>
+
+  <script>
+    // Start music on first click
+    let musicStarted = false;
+    function startMusic() {
+      if (!musicStarted) {
+        document.getElementById("bgMusic").play();
+        musicStarted = true;
+      }
+    }
+
+    // Toggle message open/close
+    let letterOpen = false;
+    function showLetter() {
+      const letter = document.getElementById("letter");
+
+      if (letterOpen) {
+        letter.style.display = "none";
+        letterOpen = false;
+      } else {
+        letter.style.display = "block";
+        letterOpen = true;
+      }
+    }
+
+    // Love popup logic
+    let step = 0;
+
+    function loveGame() {
+      document.getElementById("loveBox").style.display = "block";
+      document.getElementById("loveText").innerText = "Do you love me? 🥺❤️";
+      document.getElementById("loveButtons").style.display = "block";
+      step = 0;
+    }
+
+    function nextStep() {
+      step++;
+      const text = document.getElementById("loveText");
+
+      if (step === 1) {
+        text.innerText = "Think carefully… 👀";
+      } 
+      else if (step === 2) {
+        text.innerText = "'No' option is disabled by developer 😌";
+      } 
+      else if (step === 3) {
+        text.innerText = "Good for you cutie 😘❤️";
+        document.getElementById("loveButtons").style.display = "none";
+
+        setTimeout(() => {
+          document.getElementById("loveBox").style.display = "none";
+        }, 1500);
+      }
+    }
+
+    // Floating hearts + kisses
+    setInterval(() => {
+      let element = document.createElement("div");
+
+      if (Math.random() > 0.5) {
+        element.innerHTML = "❤️";
+      } else {
+        element.innerHTML = "😘";
+      }
+
+      element.className = "heart";
+      element.style.left = Math.random() * 100 + "vw";
+      element.style.fontSize = Math.random() * 20 + 15 + "px";
+
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.remove();
+      }, 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
